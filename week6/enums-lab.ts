@@ -33,12 +33,38 @@ function isUrgent(priority: Priority): boolean {
 console.log(isUrgent(Priority.Low));
 console.log(isUrgent(Priority.High));
 
-enum OrderStaus {
+enum OrderStatus {
     Pending = "PENDING",
     Shipped = "SHIPPED",
     Delivered = "DELIVERED"
 }
 
-let status: OrderStaus = OrderStaus.Pending;
-status = OrderStaus.Shipped;
+let status: OrderStatus = OrderStatus.Pending;
+status = OrderStatus.Shipped;
 console.log(status);
+
+
+function getMessage(s: OrderStatus): string {
+    switch(s) {
+        case OrderStatus.Pending:
+        return "Your order is being prepared";
+        case OrderStatus.Shipped:
+        return "Your order is on the way";
+        case OrderStatus.Delivered:
+       return "Your order has arrived";
+
+    }
+}
+
+console.log("7.", Object.values(OrderStatus));
+console.log("7.", Object.keys(Direction));
+console.log("7.", Object.keys(Direction).filter((key) => isNaN(Number(key))));
+
+function toOrderStatus(input: string): OrderStatus | undefined {
+  if ((Object.values(OrderStatus) as string[]).includes(input)) {
+    return input as OrderStatus;
+  }
+  return undefined;
+}
+
+console.log("8.", toOrderStatus("DELIVERED"), toOrderStatus("LOST"));
